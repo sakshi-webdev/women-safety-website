@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SheShield - Women Safety Platform</title>
+    <!-- External CSS File -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                    SheShield
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#emergency" class="nav-link">Emergency</a></li>
+                    <li><a href="#tips" class="nav-link">Safety Tips</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+                <button id="darkModeToggle" class="dark-btn">
+                    🌙
+                </button>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Your Safety, Our Priority</h1>
+                <p>SheShield - Empowering women with instant emergency access and safety resources</p>
+                <div class="hero-buttons">
+                    <button class="sos-btn" onclick="triggerSOS()">
+                        <i class="fas fa-exclamation-triangle"></i> EMERGENCY SOS
+                    </button>
+                    <button class="location-btn" onclick="getCurrentLocation()">
+                        <i class="fas fa-map-marker-alt"></i> Share Location
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating SOS -->
+        <button class="floating-sos" onclick="triggerSOS()">
+            🚨
+        </button>
+    </header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main>
+        <!-- Emergency Section -->
+        <section id="emergency" class="section">
+            <div class="container">
+                <h2 class="section-title">Emergency Helplines</h2>
+                <p class="section-subtitle">Save these numbers. They can save your life.</p>
+                <div class="helplines-grid">
+                    <div class="helpline-card">
+                        <div class="helpline-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="helpline-number">100</div>
+                        <h3>Police Emergency</h3>
+                        <p>24×7 Police Emergency Services</p>
+                        <a href="tel:100" class="call-btn">📞 Call Now</a>
+                    </div>
+                    <div class="helpline-card">
+                        <div class="helpline-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="helpline-number">1091</div>
+                        <h3>Women Helpline</h3>
+                        <p>Dedicated Women Safety Helpline</p>
+                        <a href="tel:1091" class="call-btn">📞 Call Now</a>
+                    </div>
+                    <div class="helpline-card">
+                        <div class="helpline-icon">
+                            <i class="fas fa-ambulance"></i>
+                        </div>
+                        <div class="helpline-number">112</div>
+                        <h3>Emergency Services</h3>
+                        <p>All Emergency Services</p>
+                        <a href="tel:112" class="call-btn">📞 Call Now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Safety Tips Section -->
+        <section id="tips" class="section bg-light">
+            <div class="container">
+                <h2 class="section-title">Safety Tips</h2>
+                <p class="section-subtitle">Follow these simple tips to stay safe everyday</p>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3>Stay Alert</h3>
+                        <p>Avoid distractions. Be aware of your surroundings at all times.</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-map-marked-alt"></i>
+                        </div>
+                        <h3>Share Location</h3>
+                        <p>Always share your live location with trusted family members.</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-running"></i>
+                        </div>
+                        <h3>Trust Instincts</h3>
+                        <p>If something feels wrong, trust your gut and take action.</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3>Emergency Ready</h3>
+                        <p>Keep emergency numbers saved and SOS app ready.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Location Section -->
+        <section id="location-section" class="section" style="display: none;">
+            <div class="container">
+                <h2 class="section-title">Your Live Location</h2>
+                <div id="locationPreview" class="location-preview">
+                    <div class="loading-spinner"></div>
+                    <p>Click "Share Location" to get started</p>
+                </div>
+                <div class="location-actions">
+                    <button class="btn-secondary" onclick="copyLocation()">
+                        <i class="fas fa-copy"></i> Copy Location
+                    </button>
+                    <button class="btn-secondary" onclick="shareLocation()">
+                        <i class="fas fa-share-alt"></i> Share Location
+                    </button>
+                </div>
+            </div>
+        </section>
+        <!-- Nearby Safety -->
+<section class="section bg-light">
+    <div class="container">
+        <h2 class="section-title">Nearby Safe Places</h2>
+
+        <div class="hero-buttons">
+            <button class="location-btn" onclick="openNearbyPolice()">
+                👮 Nearby Police
+            </button>
+
+            <button class="location-btn" onclick="startSafeWalk()">
+                🚶 Safe Walk Mode
+            </button>
+        </div>
+    </div>
+</section>
+
+        <!-- Trusted contact -->
+        <div class="contact-container">
+            <h2>📞 Trusted Contacts</h2>
+
+            <div class="contact-input-box">
+                <input id="contactInput" type="text" placeholder="Enter phone number">
+                <button onclick="addContact()">➕ Add Contact</button>
+            </div>
+
+            <ul id="contactList" class="contact-list"></ul>
+        </div>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section bg-light">
+            <div class="container">
+                <h2 class="section-title">Get In Touch</h2>
+                <p class="section-subtitle">We'd love to hear from you. Send us a message.</p>
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <input type="text" id="name" placeholder="Your Name" required>
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" placeholder="Your Email" required>
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="form-group full-width">
+                        <textarea id="message" placeholder="Your Message" rows="5" required></textarea>
+                        <i class="fas fa-comment"></i>
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== SOS MODAL ===== -->
+    <div id="sosModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h2>🚨 EMERGENCY SOS ACTIVATED!</h2>
+            </div>
+            <div class="modal-body">
+                <p><strong>Your location has been shared with:</strong></p>
+                <ul>
+                    <li>✅ Emergency Contacts</li>
+                    <li>✅ Police (100)</li>
+                    <li>✅ Women Helpline (1091)</li>
+                </ul>
+                <p class="modal-countdown">Auto-closing in <span id="countdown">10</span>s</p>
+            </div>
+            <button class="btn-close" onclick="closeSOS()">
+                <i class="fas fa-check"></i> I'm Safe Now
+            </button>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <i class="fas fa-shield-alt"></i>
+                    <div>
+                        <h3>SheShield</h3>
+                        <p>Women Safety Platform</p>
+                    </div>
+                </div>
+                <p>&copy; 2024 SheShield. All rights reserved. | Made with ❤️ for women's safety</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- External JavaScript File -->
+    <script src="script.js"></script>
+</body>
+
+</html>
